@@ -1,0 +1,32 @@
+[
+  {
+    "question": "Which Python data type stores key-value pairs?",
+    "options": {"A": "list", "B": "tuple", "C": "dictionary", "D": "set"},
+    "answer": "C",
+    "explanation": "A dictionary maps unique keys to values."
+  },
+  {
+    "question": "Which module is commonly used to work with SQLite databases in Python?",
+    "options": {"A": "sqlite3", "B": "pathlib", "C": "secrets", "D": "argparse"},
+    "answer": "A",
+    "explanation": "sqlite3 is included in the Python standard library."
+  },
+  {
+    "question": "Which keyword is used to define a function in Python?",
+    "options": {"A": "func", "B": "def", "C": "function", "D": "lambda"},
+    "answer": "B",
+    "explanation": "The def statement defines a named function."
+  },
+  {
+    "question": "Which standard-library module provides cryptographically strong random choices?",
+    "options": {"A": "random", "B": "statistics", "C": "secrets", "D": "time"},
+    "answer": "C",
+    "explanation": "The secrets module is designed for security-sensitive randomness."
+  },
+  {
+    "question": "What is the main purpose of a unit test?",
+    "options": {"A": "Format source code", "B": "Check a small unit of behaviour", "C": "Install packages", "D": "Compress files"},
+    "answer": "B",
+    "explanation": "Unit tests verify focused behaviour such as a function or class method."
+  }
+]
