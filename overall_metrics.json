@@ -1,0 +1,10 @@
+{
+  "record_count": 12,
+  "temperature_mean_c": 28.08,
+  "temperature_min_c": 24.1,
+  "temperature_max_c": 32.4,
+  "temperature_std_c": 2.54,
+  "humidity_mean_pct": 60.25,
+  "high_temperature_count": 3,
+  "low_battery_count": 2
+}

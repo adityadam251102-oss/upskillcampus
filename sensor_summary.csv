@@ -1,0 +1,4 @@
+sensor_id,reading_count,avg_temperature_c,avg_humidity_pct,avg_battery_pct,high_temperature_count
+S-101,4,25.05,57.0,73.75,0
+S-102,4,28.62,64.0,68.0,1
+S-103,4,30.58,59.75,70.5,2

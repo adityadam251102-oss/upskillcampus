@@ -1,193 +1,100 @@
-# upskillcampus - Python Application Suite
+# Week 3 Python Practical: NumPy and Pandas
 
-**Prepared by:** Aditya Dam  
-**Programme:** Free Winter Internship in Python - 2026  
-**Project scope:** Four independent Python applications, with a supporting NumPy/Pandas practical.
+## Purpose
+This practical reinforces the Week 3 LMS topics: Introduction to NumPy, NumPy Operations, and Introduction to Pandas and Operations.
 
-This repository consolidates all four Python project options supplied in the project brief. The applications are separate programs rather than one coupled production system.
+The example analyzes a small **synthetic** IoT sensor dataset. It is a learning example only; it is not real UCT data, customer data, or readings from deployed devices.
 
-## Included applications
+## Files
 
-| Application | Main purpose | Implementation |
-|---|---|---|
-| URL Shortener | Turn long HTTP(S) links into short local links and redirect to the saved destination | Python standard library HTTP server, SQLite, random short codes, input validation |
-| File Organizer | Sort files into folders based on file extension | `pathlib`, directory traversal, dry-run preview, collision-safe destinations |
-| Password Manager | Store and retrieve account passwords in an encrypted local vault | Scrypt key derivation, Fernet authenticated encryption, `getpass`, secure random password generation |
-| Quiz Game | Run a multiple-choice quiz from an editable question bank | JSON question bank, schema validation, input checking, scoring |
+- `sensor_analysis.py` - reusable data-loading, cleaning, NumPy metrics, Pandas grouping, alert filtering, and output functions.
+- `data/iot_sensor_readings.csv` - sample readings with a few missing numeric values for cleaning practice.
+- `tests/test_sensor_analysis.py` - automated tests.
+- `requirements.txt` - required Python libraries.
 
-## Supporting learning practical
+## Setup
 
-`learning_practicals/week03_numpy_pandas/` contains the Week 3 IoT Sensor Data Analyzer used to practise NumPy arrays/operations and Pandas data preparation, filtering, grouping and exports. The input readings are **synthetic training data**, not UCT telemetry or customer data. The exercise is supplementary learning evidence; it is not represented as one of the four main applications.
+Python 3.10 or later is recommended.
 
-## Requirements
+```bash
+python -m venv .venv
+```
 
-- Python 3.10 or later
-- Packages in `requirements.txt` (`cryptography`, `numpy`, `pandas`)
-- Internet access is not required to run the applications after dependencies are installed.
-
-### Windows PowerShell setup
+Windows:
 
 ```powershell
-py -3 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+.venv\Scripts\activate
 ```
 
-### macOS / Linux setup
+macOS/Linux:
 
 ```bash
-python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install --upgrade pip
+```
+
+Install dependencies:
+
+```bash
 python -m pip install -r requirements.txt
 ```
 
-## Run the applications
+## Run the practical
 
-Run each application from the repository root in its own terminal session as appropriate.
-
-### 1. URL Shortener
+From this folder:
 
 ```bash
-python url_shortener.py
+python sensor_analysis.py
 ```
 
-Open `http://127.0.0.1:5000` in a browser. Submit an HTTP or HTTPS URL. The short-code mapping is stored in a local SQLite file (`url_shortener.db`). Stop the server with `Ctrl+C`.
+The script creates an `output` folder containing:
 
-Optional parameters:
+- `cleaned_readings.csv`
+- `sensor_summary.csv`
+- `alerts.csv`
+- `overall_metrics.json`
+
+To use a different CSV:
 
 ```bash
-python url_shortener.py --host 127.0.0.1 --port 5001 --db ./data/links.db
+python sensor_analysis.py --input path/to/readings.csv --output-dir my_output
 ```
 
-`PUBLIC_BASE_URL` can be set when testing behind a trusted reverse proxy. The included server is a local demonstration. Public deployment requires HTTPS, authentication or abuse controls as appropriate, rate limiting, logging/monitoring, and an operational security review.
+The input CSV must contain `timestamp`, `sensor_id`, `temperature_c`, `humidity_pct`, and `battery_pct` columns.
 
-### 2. File Organizer
-
-Preview the move plan first (default; no files are moved):
-
-```bash
-python file_organizer.py "C:\Users\YourName\Downloads"
-```
-
-Apply the moves only after reviewing the preview and backing up important files:
-
-```bash
-python file_organizer.py "C:\Users\YourName\Downloads" --apply
-```
-
-To include nested directories:
-
-```bash
-python file_organizer.py "C:\Users\YourName\Downloads" --recursive
-```
-
-The organizer classifies by extension, skips symbolic links, avoids overwriting existing files, and does not re-process its own category folders. It is not a duplicate-content detector.
-
-### 3. Password Manager
-
-Create a new encrypted vault:
-
-```bash
-python password_manager.py init
-```
-
-Add an entry (the password is prompted securely):
-
-```bash
-python password_manager.py add Email alice@example.com
-```
-
-Generate and store a password:
-
-```bash
-python password_manager.py add Email alice@example.com --generate
-```
-
-List service and username labels without displaying passwords:
-
-```bash
-python password_manager.py list
-```
-
-Retrieve or delete an entry:
-
-```bash
-python password_manager.py get Email alice@example.com
-python password_manager.py delete Email alice@example.com
-```
-
-Generate a password without saving it:
-
-```bash
-python password_manager.py generate --length 24
-```
-
-The default encrypted vault is `~/.uct_python_projects/vault.json`. A different path can be supplied before the subcommand using `--vault`. The master password is not stored. If it is lost, the vault cannot be recovered. Keep a protected backup and never commit a personal vault or real credentials to GitHub. This is an educational implementation, not a replacement for an independently audited password manager.
-
-### 4. Quiz Game
-
-```bash
-python quiz_game.py
-```
-
-Questions are loaded from `questions.json`. To use another JSON file or shuffle the questions:
-
-```bash
-python quiz_game.py --questions questions.json --shuffle
-```
-
-Each question object contains `question`, `options` (label-to-text mapping) and `answer` (one option label). `explanation` is optional.
-
-## Run all automated tests
-
-From the repository root:
+## Run tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-The consolidated suite covers the four applications and the supporting Week 3 practical. The current development run produced **17 passing tests** (12 tests for the four applications and 5 tests for the NumPy/Pandas practical). GitHub Actions is configured to run the same suite on Python 3.10, 3.11 and 3.12 after the repository is published.
+## Concepts demonstrated
 
-## Repository structure
+### NumPy
 
-```text
-upskillcampus/
-├── .github/workflows/python-tests.yml
-├── docs/
-│   ├── architecture/
-│   └── project-technical-notes.md
-├── PythonApplicationSuite_Aditya_Dam_USC_UCT.pdf
-├── learning_practicals/
-│   └── week03_numpy_pandas/
-│       ├── data/iot_sensor_readings.csv
-│       ├── output/                  # sample generated outputs
-│       ├── sensor_analysis.py
-│       ├── README.md
-│       └── WEEK3_EXERCISES.md
-├── tests/
-├── file_organizer.py
-├── password_manager.py
-├── quiz_game.py
-├── questions.json
-├── requirements.txt
-├── url_shortener.py
-└── README.md
-```
+- Convert Pandas columns to NumPy arrays with `to_numpy()`.
+- Calculate mean, minimum, maximum, and standard deviation.
+- Use boolean conditions and `np.count_nonzero()`.
+- Apply vectorized arithmetic to convert Celsius to Fahrenheit.
+- Use `np.where()` to create condition-based labels.
 
-For the required GitHub upload order and link checks, see `docs/GITHUB_PUBLICATION_CHECKLIST.md`.
+### Pandas
 
-## Quality, scope and limitations
+- Read CSV data into a DataFrame.
+- Parse dates and convert columns to numeric types.
+- Identify and handle missing values.
+- Create derived columns.
+- Filter rows using Boolean masks.
+- Group records with `groupby()` and calculate aggregations.
+- Export cleaned data and summaries to CSV.
 
-- The current automated suite is functional/unit-level coverage. It does not establish production readiness, load capacity, penetration-test status or UCT platform compatibility.
-- URL shortener: locally bound by default; a public service requires additional abuse prevention, authentication policy, HTTPS, rate controls and monitoring.
-- File organizer: preview-first; review the generated move plan and keep backups before using `--apply`.
-- Password manager: local encrypted storage using Scrypt-derived Fernet keys; master-password recovery is not provided.
-- Quiz game: the supplied question bank is sample content and can be extended with validated JSON records.
-- Week 3 practical: generated output is based on a small synthetic sample. Its alert thresholds are illustrative only.
-- No USC_TIA credentials, documented APIs, test environment or integration requirement were included in the supplied materials. No integration with UCT Insight, FactoryWatch or another UCT platform is claimed.
+## Suggested hands-on changes
 
-## Learning and evidence boundaries
+1. Change the high-temperature threshold from 30 C to 28 C and compare alert counts.
+2. Add a `reading_date` column using the timestamp.
+3. Group the readings by sensor and date.
+4. Calculate the median temperature for each sensor.
+5. Add another sensor to the CSV and confirm that it appears in the summary.
 
-The weekly evidence documents Python fundamentals and conditional statements (Weeks 1-2), NumPy/Pandas learning and the supporting sensor-data practical (Week 3), and additional Python knowledge checks (Week 4 and Quiz 3). The four-application suite is the consolidated coding deliverable prepared against the four options listed in the supplied project brief. Review and understand the code before demonstrating it. No mentor approval, company deployment, production-data validation or GitHub publication is claimed until those activities are actually completed.
+## Data-handling note
+
+Missing numeric values are filled with the median of the respective column after invalid timestamps and sensor IDs are removed. This is a transparent teaching choice for the small sample. A real production workflow would require a domain-approved missing-data policy and validated source data.
