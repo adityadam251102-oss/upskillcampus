@@ -1,0 +1,22 @@
+Python Application Suite - Local Test Record
+Date: 31 December 2026
+Command: python -m unittest discover -s tests -v
+
+Result: 17 tests passed; 0 failures; 0 errors.
+
+Breakdown:
+- URL Shortener: 3 tests passed.
+- File Organizer: 3 tests passed.
+- Password Manager: 3 tests passed.
+- Quiz Game: 3 tests passed.
+- Week 3 NumPy/Pandas practical: 5 tests passed.
+
+Additional local smoke checks:
+- URL Shortener homepage returned HTTP 200.
+- URL Shortener short-code request returned HTTP 302 with the expected Location header.
+- File Organizer preview left the source file in place.
+- File Organizer apply moved a test file to its Documents category folder.
+
+Environment note:
+- Tests ran in the local development container with the packages in requirements.txt installed.
+- This is functional evidence for the stated cases, not a production acceptance, load, penetration, usability or UCT-system integration test.
