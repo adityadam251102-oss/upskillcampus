@@ -38,9 +38,9 @@ The repository contains four independent applications, corresponding to the four
 - Question text, options and answer labels are validated before the quiz starts.
 - User input is checked against the permitted option labels; scoring is case-insensitive.
 
-## Test coverage
+## Test coverage and recorded run
 
-The consolidated suite currently contains 17 passing tests:
+The root-level suite contains 17 tests. On 31 December 2026 it passed with Python 3.13.9 using `python -m unittest discover -s . -p 'test_*.py' -v`. Python 3.10, 3.11, and 3.12 were unavailable locally; the workflow is configured for those versions, but no CI result is claimed in this record. See `TEST_RESULTS_2026-12-31.txt` for details.
 
 - URL Shortener: HTTP/HTTPS validation, rejection of invalid/credential-bearing URLs, SQLite persistence and code resolution.
 - File Organizer: dry-run behavior, file movement when explicitly applied, and destination collision handling.
@@ -48,7 +48,7 @@ The consolidated suite currently contains 17 passing tests:
 - Quiz Game: question-bank load, invalid answer-key rejection and score calculation.
 - NumPy/Pandas practical: median imputation, numerical metrics, sensor grouping, alert selection and output-file creation.
 
-These are functional tests, not load, penetration, usability, or production acceptance tests.
+These are functional tests, not load, penetration, usability, or production acceptance tests. The URL Shortener closes SQLite connections explicitly so database files can be removed or replaced after use, including on Windows.
 
 ## Unverified interfaces and operational constraints
 

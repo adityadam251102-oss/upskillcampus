@@ -7,8 +7,6 @@ venv/
 *.sqlite3
 *.log
 output/
-!learning_practicals/week03_numpy_pandas/output/
-!learning_practicals/week03_numpy_pandas/output/**
 .vscode/
 .idea/
 .DS_Store

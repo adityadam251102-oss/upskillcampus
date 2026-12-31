@@ -1,18 +1,14 @@
 # GitHub publication checklist
 
-The course screenshot specifies a repository named **`upskillcampus`** and asks for both the project source and the report PDF to be uploaded to GitHub.
+Use this checklist when reviewing a proposed repository update. The current local Git remote is recorded by `git remote -v`; confirm the destination before publishing any changes.
 
-## Before publishing
+## Review before publishing
 
-- [ ] Create a repository named `upskillcampus` under the GitHub account intended for the internship submission.
-- [ ] Upload the *contents* of this folder to the repository root (do not upload a ZIP file in place of the source tree).
-- [ ] Keep the four application scripts, `questions.json`, `requirements.txt`, `README.md`, tests, and `.github/workflows/python-tests.yml` in the repository.
-- [ ] Upload `PythonApplicationSuite_Aditya_Dam_USC_UCT.pdf` to the repository root.
-- [ ] Confirm the report opens correctly from its GitHub URL.
-- [ ] Run the GitHub Actions test workflow and confirm it passes.
-- [ ] Copy the real repository URL and the real report-file URL into any fields that ask for the links.
-- [ ] Do not commit a personal password vault, real credentials, private tokens, or local SQLite databases.
+- [ ] Review the four application scripts, Week 3 practical, sample CSV, question bank, and root-level tests.
+- [ ] Confirm the Python test workflow result for Python 3.10, 3.11, and 3.12.
+- [ ] Confirm the README, technical notes, and test record describe verified behavior and limitations.
+- [ ] Keep personal password vaults, real credentials, private tokens, and local SQLite databases out of Git.
+- [ ] Confirm the report PDF is present and opens correctly if the submission requires it.
+- [ ] Obtain review and approval before pushing the local changes.
 
-## Important status note
-
-At preparation time, no public repository URL had been confirmed. The files are prepared locally, but the repository has **not** yet been published. Do not use a guessed URL; add the exact URL after creating the repository.
+No UCT/USC_TIA integration, deployment, mentor approval, or real-world validation is asserted by this checklist.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import html
 import os
 import re
@@ -44,32 +45,34 @@ def validate_url(raw_url: str) -> str:
 def initialize_database(db_path: str | Path) -> None:
     path = Path(db_path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with sqlite3.connect(path) as connection:
-        connection.execute(
-            """CREATE TABLE IF NOT EXISTS urls (
-                code TEXT PRIMARY KEY,
-                original_url TEXT NOT NULL,
-                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-            )"""
-        )
-        connection.execute("CREATE INDEX IF NOT EXISTS idx_urls_created_at ON urls(created_at)")
+    with closing(sqlite3.connect(path)) as connection:
+        with connection:
+            connection.execute(
+                """CREATE TABLE IF NOT EXISTS urls (
+                    code TEXT PRIMARY KEY,
+                    original_url TEXT NOT NULL,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                )"""
+            )
+            connection.execute("CREATE INDEX IF NOT EXISTS idx_urls_created_at ON urls(created_at)")
 
 
 def shorten_url(raw_url: str, db_path: str | Path = DEFAULT_DB) -> str:
     """Save a URL and return its unique short code."""
     original_url = validate_url(raw_url)
     initialize_database(db_path)
-    with sqlite3.connect(db_path, timeout=10) as connection:
-        for _ in range(10):
-            code = secrets.token_urlsafe(6).replace("-", "a").replace("_", "b")
-            try:
-                connection.execute(
-                    "INSERT INTO urls(code, original_url) VALUES (?, ?)",
-                    (code, original_url),
-                )
-                return code
-            except sqlite3.IntegrityError:
-                continue
+    with closing(sqlite3.connect(db_path, timeout=10)) as connection:
+        with connection:
+            for _ in range(10):
+                code = secrets.token_urlsafe(6).replace("-", "a").replace("_", "b")
+                try:
+                    connection.execute(
+                        "INSERT INTO urls(code, original_url) VALUES (?, ?)",
+                        (code, original_url),
+                    )
+                    return code
+                except sqlite3.IntegrityError:
+                    continue
     raise RuntimeError("Could not generate a unique short code. Please try again.")
 
 
@@ -77,7 +80,7 @@ def get_original_url(code: str, db_path: str | Path = DEFAULT_DB) -> str | None:
     if not CODE_PATTERN.fullmatch(code):
         return None
     initialize_database(db_path)
-    with sqlite3.connect(db_path) as connection:
+    with closing(sqlite3.connect(db_path)) as connection:
         row = connection.execute(
             "SELECT original_url FROM urls WHERE code = ?", (code,)
         ).fetchone()
@@ -86,7 +89,7 @@ def get_original_url(code: str, db_path: str | Path = DEFAULT_DB) -> str | None:
 
 def recent_urls(db_path: str | Path, limit: int = 10) -> list[tuple[str, str, str]]:
     initialize_database(db_path)
-    with sqlite3.connect(db_path) as connection:
+    with closing(sqlite3.connect(db_path)) as connection:
         return connection.execute(
             "SELECT code, original_url, created_at FROM urls ORDER BY created_at DESC, rowid DESC LIMIT ?",
             (limit,),

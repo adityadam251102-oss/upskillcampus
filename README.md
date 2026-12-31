@@ -1,100 +1,72 @@
-# Week 3 Python Practical: NumPy and Pandas
+# Upskillcampus Python Internship Projects
 
-## Purpose
-This practical reinforces the Week 3 LMS topics: Introduction to NumPy, NumPy Operations, and Introduction to Pandas and Operations.
+This repository contains four independent Python applications and a Week 3 NumPy/Pandas practical. The applications are educational projects; the IoT readings are synthetic sample data, not UCT data or readings from deployed devices.
 
-The example analyzes a small **synthetic** IoT sensor dataset. It is a learning example only; it is not real UCT data, customer data, or readings from deployed devices.
+## Requirements and setup
 
-## Files
-
-- `sensor_analysis.py` - reusable data-loading, cleaning, NumPy metrics, Pandas grouping, alert filtering, and output functions.
-- `data/iot_sensor_readings.csv` - sample readings with a few missing numeric values for cleaning practice.
-- `tests/test_sensor_analysis.py` - automated tests.
-- `requirements.txt` - required Python libraries.
-
-## Setup
-
-Python 3.10 or later is recommended.
+Python 3.10 or later is intended. NumPy, Pandas, and `cryptography` are the only third-party runtime dependencies. The other applications use the Python standard library.
 
 ```bash
 python -m venv .venv
 ```
 
-Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-macOS/Linux:
-
-```bash
-source .venv/bin/activate
-```
-
-Install dependencies:
+Activate the environment (`.venv\\Scripts\\activate` in PowerShell, or `source .venv/bin/activate` on macOS/Linux), then install dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Run the practical
+## Applications
 
-From this folder:
+### URL Shortener
 
-```bash
-python sensor_analysis.py
-```
+Run `python url_shortener.py` and open `http://127.0.0.1:5000`. SQLite data is stored in `url_shortener.db` beside the script by default. Use `--host`, `--port`, and `--db` to choose local settings. It accepts HTTP and HTTPS URLs and uses parameterized SQLite statements. The default is localhost; this demo has no authentication, rate limiting, abuse controls, TLS setup, or production operations.
 
-The script creates an `output` folder containing:
+### File Organizer
 
-- `cleaned_readings.csv`
-- `sensor_summary.csv`
-- `alerts.csv`
-- `overall_metrics.json`
-
-To use a different CSV:
+Preview a directory without changing it:
 
 ```bash
-python sensor_analysis.py --input path/to/readings.csv --output-dir my_output
+python file_organizer.py path/to/folder
 ```
 
-The input CSV must contain `timestamp`, `sensor_id`, `temperature_c`, `humidity_pct`, and `battery_pct` columns.
+Apply the displayed moves with `--apply`; add `--recursive` to include nested files. Existing destinations are assigned numbered names rather than intentionally overwritten. Review the preview and back up important files before applying moves.
 
-## Run tests
+### Password Manager
+
+Create and use an encrypted local vault (the default path is `~/.uct_python_projects/vault.json`):
 
 ```bash
-python -m unittest discover -s tests -v
+python password_manager.py init
+python password_manager.py add email alice --generate
+python password_manager.py list
+python password_manager.py get email alice
+python password_manager.py delete email alice
+python password_manager.py generate --length 24
 ```
 
-## Concepts demonstrated
+Use `--vault path/to/vault.json` before the subcommand to choose another vault. Master passwords and manually entered secrets are requested with hidden terminal prompts. Scrypt derives the Fernet key; vault data is authenticated and encrypted, and writes use a temporary file and atomic replacement. On POSIX systems the temporary vault file is restricted to owner read/write permissions. Keep a secure backup: there is no password reset or recovery, and loss of the master password makes the vault unavailable. Retrieved and generated passwords are printed to the terminal. This project has not had an independent security review.
 
-### NumPy
+### Quiz Game
 
-- Convert Pandas columns to NumPy arrays with `to_numpy()`.
-- Calculate mean, minimum, maximum, and standard deviation.
-- Use boolean conditions and `np.count_nonzero()`.
-- Apply vectorized arithmetic to convert Celsius to Fahrenheit.
-- Use `np.where()` to create condition-based labels.
+Run `python quiz_game.py`; use `--shuffle` to randomize question order or `--questions path/to/questions.json` to supply another question bank. The included `questions.json` is resolved relative to the script.
 
-### Pandas
+## Week 3 NumPy/Pandas practical
 
-- Read CSV data into a DataFrame.
-- Parse dates and convert columns to numeric types.
-- Identify and handle missing values.
-- Create derived columns.
-- Filter rows using Boolean masks.
-- Group records with `groupby()` and calculate aggregations.
-- Export cleaned data and summaries to CSV.
+Run `python sensor_analysis.py`. By default it reads the root-level `iot_sensor_readings.csv` and writes `cleaned_readings.csv`, `sensor_summary.csv`, `alerts.csv`, and `overall_metrics.json` into the `output/` directory. Use `--input` and `--output-dir` to choose other paths. The input must include `timestamp`, `sensor_id`, `temperature_c`, `humidity_pct`, and `battery_pct`. Invalid timestamps and empty sensor IDs are discarded; missing or invalid numeric values are filled from the remaining column median.
 
-## Suggested hands-on changes
+`WEEK3_EXERCISES.md` contains practice prompts. `project-technical-notes.md` summarizes the design and known constraints.
 
-1. Change the high-temperature threshold from 30 C to 28 C and compare alert counts.
-2. Add a `reading_date` column using the timestamp.
-3. Group the readings by sensor and date.
-4. Calculate the median temperature for each sensor.
-5. Add another sensor to the CSV and confirm that it appears in the summary.
+## Tests
 
-## Data-handling note
+All test files are at the repository root. Run the complete suite with:
 
-Missing numeric values are filled with the median of the respective column after invalid timestamps and sensor IDs are removed. This is a transparent teaching choice for the small sample. A real production workflow would require a domain-approved missing-data policy and validated source data.
+```bash
+python -m unittest discover -s . -p 'test_*.py' -v
+```
+
+The GitHub Actions workflow runs this command on Python 3.10, 3.11, and 3.12. Local version availability and actual results are recorded in `TEST_RESULTS_2026-12-31.txt` after running the suite.
+
+## Scope and limitations
+
+These are local learning applications. No UCT/USC_TIA integration, deployment, mentor approval, production acceptance, or real-world validation is claimed. The tests cover selected functional behavior and are not security, load, usability, or production certification tests.

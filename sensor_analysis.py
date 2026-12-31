@@ -159,7 +159,7 @@ def main() -> None:
     parser.add_argument(
         "--input",
         type=Path,
-        default=Path(__file__).parent / "data" / "iot_sensor_readings.csv",
+        default=Path(__file__).resolve().with_name("iot_sensor_readings.csv"),
         help="Input sensor CSV (default: included synthetic sample).",
     )
     parser.add_argument(
@@ -170,7 +170,10 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    result = run_analysis(args.input, args.output_dir)
+    try:
+        result = run_analysis(args.input, args.output_dir)
+    except (OSError, ValueError, pd.errors.ParserError) as exc:
+        parser.error(str(exc))
     print("\nOVERALL METRICS")
     for key, value in result["metrics"].items():
         print(f"{key}: {value}")

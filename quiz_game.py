@@ -32,7 +32,7 @@ def load_questions(path: str | Path = DEFAULT_QUESTIONS) -> list[dict[str, Any]]
             raise ValueError(f"Question {index} must have at least two options.")
         if not all(isinstance(k, str) and isinstance(v, str) for k, v in options.items()):
             raise ValueError(f"Question {index} options must map labels to text.")
-        if answer not in options:
+        if not isinstance(answer, str) or answer not in options:
             raise ValueError(f"Question {index} answer must match one of its option labels.")
     return questions
 

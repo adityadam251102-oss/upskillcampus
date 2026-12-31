@@ -3,9 +3,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-BASE = Path(__file__).resolve().parents[1]
-PRACTICAL = BASE / "learning_practicals" / "week03_numpy_pandas"
-sys.path.insert(0, str(PRACTICAL))
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
 
 from sensor_analysis import (
     calculate_numpy_metrics,
@@ -15,7 +14,7 @@ from sensor_analysis import (
     summarize_by_sensor,
 )
 
-SAMPLE = PRACTICAL / "data" / "iot_sensor_readings.csv"
+SAMPLE = ROOT / "iot_sensor_readings.csv"
 
 
 class SensorAnalysisTests(unittest.TestCase):

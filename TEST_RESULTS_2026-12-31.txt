@@ -1,22 +1,23 @@
 Python Application Suite - Local Test Record
 Date: 31 December 2026
-Command: python -m unittest discover -s tests -v
 
-Result: 17 tests passed; 0 failures; 0 errors.
+Successful command:
+  python -m unittest discover -s . -p 'test_*.py' -v
+
+Interpreter:
+  Python 3.13.9 (Anaconda, Windows)
+
+Result:
+  Ran 17 tests in 0.367s
+  OK (17 passed, 0 failures, 0 errors)
 
 Breakdown:
-- URL Shortener: 3 tests passed.
-- File Organizer: 3 tests passed.
-- Password Manager: 3 tests passed.
-- Quiz Game: 3 tests passed.
-- Week 3 NumPy/Pandas practical: 5 tests passed.
+  URL Shortener: 3 passed
+  File Organizer: 3 passed
+  Password Manager: 3 passed
+  Quiz Game: 3 passed
+  Week 3 NumPy/Pandas practical: 5 passed
 
-Additional local smoke checks:
-- URL Shortener homepage returned HTTP 200.
-- URL Shortener short-code request returned HTTP 302 with the expected Location header.
-- File Organizer preview left the source file in place.
-- File Organizer apply moved a test file to its Documents category folder.
+Python 3.10, 3.11, and 3.12 were not available in this workspace. The `py` launcher and version-specific `python3.10`, `python3.11`, and `python3.12` commands were unavailable, so those versions were not run locally. GitHub Actions is configured to run the same suite on 3.10, 3.11, and 3.12; no CI result is claimed here.
 
-Environment note:
-- Tests ran in the local development container with the packages in requirements.txt installed.
-- This is functional evidence for the stated cases, not a production acceptance, load, penetration, usability or UCT-system integration test.
+The local sandbox initially blocked temporary-directory writes and cleanup. The complete command above was rerun with normal filesystem access and completed successfully. This is functional test evidence only, not security, load, usability, production acceptance, deployment, or UCT integration validation.

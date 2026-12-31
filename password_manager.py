@@ -42,6 +42,8 @@ def encrypt_vault(data: dict[str, Any], master_password: str, salt: bytes | None
 
 def decrypt_vault(envelope: dict[str, Any], master_password: str) -> tuple[dict[str, Any], bytes]:
     try:
+        if not isinstance(envelope, dict):
+            raise ValueError("Vault file is invalid or damaged.")
         if envelope.get("version") != VAULT_VERSION or envelope.get("kdf") != "scrypt":
             raise ValueError("Unsupported vault format.")
         salt = base64.b64decode(envelope["salt"], validate=True)
@@ -53,6 +55,12 @@ def decrypt_vault(envelope: dict[str, Any], master_password: str) -> tuple[dict[
         payload = json.loads(plaintext.decode("utf-8"))
         if not isinstance(payload, dict) or not isinstance(payload.get("entries"), list):
             raise ValueError("Vault data has an invalid structure.")
+        for entry in payload["entries"]:
+            if not isinstance(entry, dict) or not all(
+                isinstance(entry.get(field), str)
+                for field in ("service", "username", "password", "created_at")
+            ):
+                raise ValueError("Vault data has an invalid entry.")
         return payload, key
     except InvalidToken as exc:
         raise ValueError("Incorrect master password or damaged vault.") from exc
@@ -64,17 +72,17 @@ def atomic_write_json(path: Path, data: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     fd, temp_name = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=path.parent)
     try:
+        try:
+            os.chmod(temp_name, 0o600)
+        except OSError:
+            # Windows and some managed filesystems do not support POSIX modes.
+            pass
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             json.dump(data, handle, indent=2)
             handle.write("\n")
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(temp_name, path)
-        try:
-            os.chmod(path, 0o600)
-        except OSError:
-            # Windows and some managed filesystems do not support POSIX modes.
-            pass
     except Exception:
         try:
             os.unlink(temp_name)
